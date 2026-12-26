@@ -4,7 +4,9 @@
 
 A dashboard card for Roborock robot vacuums in Home Assistant. It shows a picture of your robot and its dock that follows what it's doing, in a clean or cartoon look (both free), plus the live map, tap-to-pick rooms, all the controls, dock and brush status, and a cleaning schedule you set up on the card itself.
 
-[Step-by-step guide and live demo](https://mymediabuild.uk/home-assistant-roborock-buddy-card/) · [Buy me a coffee](https://buymeacoffee.com/bobgreggr)
+[Step-by-step guide and live demo](https://mymediabuild.uk/home-assistant-roborock-buddy-card/) · [Leave a review](https://mymediabuild.uk/leave-a-review/?about=roborock) · [Buy me a coffee](https://buymeacoffee.com/bobgreggr)
+
+Made by Bob at [My Media Build](https://mymediabuild.uk). If the card is useful to you, an honest review really helps.
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=spikey1965&repository=ha-roborock-buddy-card&category=plugin)
 
@@ -37,7 +39,7 @@ A dashboard card for Roborock robot vacuums in Home Assistant. It shows a pictur
 - Cleaning pattern (new in 0.3.0): Standard, Deep, Deep+ or Fast, the same setting as the route in the Roborock app. It's always on the card and greys out while the robot only hoovers, because the pattern is for mopping.
 - Dock and care status: dock errors, mop drying, clean water, water box and mop pads, and rings for the main brush, side brush, filter, sensors and dock strainer.
 - A schedule on the card, with programmes like "07:00 weekdays: hoover the living room" or "12:00 every day: hoover the kitchen, then mop it". Each programme is a list of steps run one after another.
-- English, Spanish, German, French or Polish (French thanks to @Akilarounet; Polish new in 1.1.6, thanks to @Krzysztonek): the card follows your Home Assistant language. Room names and your robot's name stay as they are.
+- English, Spanish, German, French, Polish or Hungarian (French thanks to @Akilarounet, Polish thanks to @Krzysztonek; Hungarian new in 1.1.7, thanks to @tommykaa92): the card follows your Home Assistant language. Room names and your robot's name stay as they are.
 - It works on phones, tablets and wall panels.
 
 ![The map pop-up with a no-go zone and an invisible wall](images/map.png)
@@ -147,7 +149,7 @@ Every option is optional.
 | `dock_hours` | Shown in the reminder on mop steps if your dock only has power at certain times. | `00:30-07:30` |
 | `bin_helper`, `bin_every` | For robots without a self-empty dock: an `input_number` helper that remembers when you last emptied the bin, and how many runs between emptying (default 2). An **Emptied** button appears on the card. | `input_number.bin_emptied`, `3` |
 | `where` | Shown in the "no map yet" message. | `upstairs` |
-| `language` | The card's language: `en`, `es`, `de`, `fr` or `pl`. Normally it follows your Home Assistant language. | `es` |
+| `language` | The card's language: `en`, `es`, `de`, `fr`, `pl` or `hu`. Normally it follows your Home Assistant language. | `es` |
 
 ## Good to know
 
@@ -159,15 +161,15 @@ Every option is optional.
 
 ## Languages
 
-The card speaks English, Spanish (*español*), German (*Deutsch*), French (*français*) and Polish (*polski*), and follows the language set in your Home Assistant profile. To pick one for a single card, add `language: es` (or `de`, `fr`, `pl`, `en`). Anything without a translation stays in English.
+The card speaks English, Spanish (*español*), German (*Deutsch*), French (*français*), Polish (*polski*) and Hungarian (*magyar*), and follows the language set in your Home Assistant profile. To pick one for a single card, add `language: es` (or `de`, `fr`, `pl`, `hu`, `en`). Anything without a translation stays in English.
 
-If you'd like it in your language, or a word came out wrong, open an issue with the corrections or send a pull request: the words are in the `I18N` list near the top of `roborock-buddy-card.js`. Thanks to @pater79 for asking for Spanish.
+The card isn't taking new languages at the moment. If a word came out wrong in one of these, open an issue with the correction. Thanks to @pater79 for asking for Spanish.
 
-## Support and requests
+## Support
 
-I build and look after this card in my spare time, so I can't promise every idea, but I read every issue. Pull requests are very welcome.
+This is a free card I make in my own time. I fix faults when I can, but I'm not taking feature requests at the moment. If something is broken, please open an issue.
 
-Using this card? [Leave a review](https://mymediabuild.uk/leave-a-review/) or give the project a star. Both help other people find it.
+Using this card? [Leave a review](https://mymediabuild.uk/leave-a-review/?about=roborock) or give the project a star. Both help other people find it.
 
 If the card saves you time, you can [buy me a coffee](https://buymeacoffee.com/bobgreggr). Thank you!
 
