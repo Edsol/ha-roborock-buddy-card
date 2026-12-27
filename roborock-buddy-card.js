@@ -8,7 +8,7 @@
 //
 // Two looks, both free: clean (default, follows your theme) or cartoon (friendly face) - style: clean | cartoon, or Settings > Look
 // type: custom:roborock-buddy-card   (every option is optional - see the README)
-// Languages: English, Spanish, German, French and Polish. It follows Home Assistant's language, or set  language: es | de | fr | pl | en
+// Languages: English, Spanish, German, French, Polish, Hungarian and Italian. It follows Home Assistant's language, or set  language: es | de | fr | pl | hu | it | en
 const ROBOROCK_BUDDY_VERSION = "1.1.7";
 
 // Roborock's own replacement intervals, in hours
@@ -260,7 +260,7 @@ const CARTOON_CSS = `
 const DOCK_KEY = "robot_vac_dock";
 // status values that only happen on a dock that washes the mops (V1 robots and Q7)
 const WASH_STATUS = /wash|air_drying|mop_drying|mop_cleaning|mop_airdrying/;
-const LOOK_KEY = "robot_vac_look", LOOK_WORDS = { es: ["Aspecto", "Dibujo", "Sencillo"], de: ["Aussehen", "Comic", "Schlicht"], fr: ["Apparence", "Dessin animé", "Épuré"], pl: ["Wygląd", "Komiks", "Prosty"], hu: ["Megjelenés", "Rajzfilm", "Egyszerű"] };
+const LOOK_KEY = "robot_vac_look", LOOK_WORDS = { es: ["Aspecto", "Dibujo", "Sencillo"], de: ["Aussehen", "Comic", "Schlicht"], fr: ["Apparence", "Dessin animé", "Épuré"], pl: ["Wygląd", "Komiks", "Prosty"], hu: ["Megjelenés", "Rajzfilm", "Egyszerű"], it: ["Aspetto", "Cartoon", "Sobrio"] };
 const CSS = `
 :host { --fg:#ffffff; --muted:#c9d8ea; --ok:#5fd38a; --warn:#ffc15e; --bad:#ff7a7a; --acc:#6fc3ff; --acc2:#9b8cff; display:block; }
 [hidden] { display:none !important; }
@@ -754,9 +754,69 @@ const I18N = {
     "Funny & puns": "Vicces és szójátékos", "Cute & pet-inspired": "Aranyos és háziállatos", "Formal butlers & classy": "Elegáns komornyikok", "Sci-fi & pop culture": "Sci-fi és popkultúra",
     "Find": "Keresés", "Robot": "Robot", "Not now": "Most nem", "Wrong room?": "Rossz szoba?",
   },
+  it: {
+    // status
+    "Cleaning": "Pulizia", "Going home": "Ritorno al dock", "Paused": "In pausa", "Docked": "Sul dock", "Idle": "Inattivo",
+    "Needs help": "Serve aiuto", "Charging": "In carica", "Fully charged": "Carica completa", "Emptying the bin": "Svuotamento contenitore",
+    "Washing the mops": "Lavaggio mop", "Going to wash the mops": "Va a lavare i mop", "Drying the mops": "Asciugatura mop",
+    "Docking": "Rientro al dock", "Mapping": "Mappatura", "Spot cleaning": "Pulizia mirata", "Mopping": "Lavaggio", "Updating": "Aggiornamento",
+    "It's stuck": "È bloccato", "It's stuck.": "È bloccato.", "Sort it out, then press Clean all or Dock.": "Risolvi il problema, poi premi Pulisci tutto o Dock.",
+    // main controls
+    "Clean all": "Pulisci tutto", "Pause": "Pausa", "Resume": "Riprendi", "Dock": "Dock", "Rooms": "Stanze", "Zone": "Zona",
+    "Pick rooms to clean": "Scegli le stanze da pulire", "Draw a box on the map": "Disegna un riquadro sulla mappa", "Map": "Mappa",
+    "Draw boxes on the map and clean just those": "Disegna riquadri sulla mappa per pulire solo quelle aree",
+    "Suction": "Aspirazione", "Clean with": "Pulisci con", "Mop water": "Acqua mop", "Cleaning pattern": "Percorso di pulizia",
+    "Last run": "Ultima pulizia", "for mopping": "per il mop", "Area": "Area", "Battery": "Batteria", "Care": "Manutenzione", "Schedule": "Programmazione",
+    "Vacuum": "Aspira", "Vac + mop": "Aspira + Mop", "Mop": "Mop", "Hoover": "Aspira", "Hoover + mop": "Aspira + Mop",
+    "Quiet": "Silenzioso", "Balanced": "Normale", "Turbo": "Turbo", "Max": "Max", "Max+": "Max+", "Off": "Spento",
+    "Low": "Basso", "Medium": "Medio", "High": "Alto", "Mild": "Leggero", "Moderate": "Moderato", "Intense": "Intenso", "Slight": "Minimo", "Extreme": "Estremo",
+    "Standard": "Standard", "Deep": "Profondo", "Deep+": "Profondo+", "Fast": "Rapido", "Gentle": "Delicato", "Strong": "Forte",
+    // zones, walls, no-go zones
+    "Tap for a 1 m box, or drag one over the bit to clean": "Tocca per un riquadro da 1 m, o trascina sull'area da pulire",
+    "Drag another, or press Clean": "Trascina un altro, o premi Pulisci", "Too small. Drag a bigger box": "Troppo piccolo. Trascina un riquadro più grande",
+    "Wait till it stops, then press Zone again": "Attendi che si fermi, poi premi di nuovo Zona", "Remove this zone": "Rimuovi questa zona",
+    "The map changed. Press Zone again to redraw.": "La mappa è cambiata. Premi di nuovo Zona per ridisegnare.",
+    "The map changed. Close and open the map, then try again.": "La mappa è cambiata. Chiudi e riapri la mappa, poi riprova.",
+    "Can't find the robot on the map": "Impossibile trovare il robot sulla mappa",
+    "Can't line the map up with the robot yet. Let it sit still on the dock, then try again.": "Impossibile allineare ancora la mappa al robot. Lascialo fermo sul dock, poi riprova.",
+    "This robot can't do zone cleaning from Home Assistant.": "Questo robot non supporta la pulizia a zone da Home Assistant.",
+    "Wall": "Muro", "Walls": "Muri", "No-go": "Vietata", "No-go zones": "Zone vietate", "Save to robot": "Salva sul robot",
+    "Not saved yet": "Non ancora salvato", "Nothing saved from here yet": "Ancora nulla salvato da qui",
+    "Tap the map for a 1 m box, or drag to draw one. Drag a box to move it, drag a white corner to resize it, × removes it.": "Tocca la mappa per un riquadro da 1 m, o trascina per disegnarlo. Trascina un riquadro per spostarlo, un angolo bianco per ridimensionarlo; × lo rimuove.",
+    "Tap the map for a 1 m wall, or drag to draw one. Drag a line to move it, drag a white dot to stretch or turn it, × removes it.": "Tocca la mappa per un muro da 1 m, o trascina per disegnarlo. Trascina una linea per spostarla, un punto bianco per allungarla o ruotarla; × la rimuove.",
+    "Saving replaces": "Il salvataggio sostituisce", "walls and no-go zones on this robot, including any drawn in the Roborock app.": "muri e le zone vietate su questo robot, inclusi quelli disegnati nell'app Roborock.",
+    "It's on the dock. Carry it up first, then press again.": "È sul dock. Portalo su prima, poi premi di nuovo.",
+    // map and rooms
+    "Loading rooms…": "Caricamento stanze…", "Couldn't load rooms.": "Impossibile caricare le stanze.",
+    "No rooms yet. Name them in the Roborock app.": "Nessuna stanza. Dai un nome alle stanze nell'app Roborock.",
+    "The robot didn't take it.": "Il robot non ha accettato il comando.",
+    // care and dock
+    "Main brush": "Spazzola principale", "Side brush": "Spazzola laterale", "Filter": "Filtro", "Sensors": "Sensori", "Dock strainer": "Filtro dock",
+    "Clean water": "Acqua pulita", "Water box": "Serbatoio acqua", "Mop pads": "Panni mop", "Mops": "Mop", "Refill": "Riempi",
+    "Fitted": "Presente", "Not fitted": "Assente", "Dry": "Asciutti", "OK": "OK", "Emptied": "Svuotato", "Bin emptied": "Contenitore svuotato",
+    "Press Emptied the next time you empty the bin": "Premi Svuotato la prossima volta che svuoti il contenitore", "Check the dock's tanks.": "Controlla i serbatoi del dock.",
+    // schedule
+    "New programme": "Nuovo programma", "Edit programme": "Modifica programma", "New": "Nuovo", "Name": "Nome", "Time": "Ora", "Days": "Giorni",
+    "Steps (one after another)": "Fasi (una dopo l'altra)", "Add a step": "Aggiungi una fase", "Passes": "Passaggi", "Once": "Una volta", "Twice": "Due volte",
+    "Save": "Salva", "Cancel": "Annulla", "Delete": "Elimina", "Move up": "Sposta su", "Remove step": "Rimuovi fase", "all": "tutti i",
+    "Every day": "Tutti i giorni", "Weekdays": "Giorni feriali", "Weekends": "Fine settimana", "Weekend": "Weekend", "Morning": "Mattina", "Lunchtime": "Pranzo",
+    "Morning hoover": "Aspirazione mattutina", "Lunchtime kitchen": "Cucina a pranzo", "Weekend deep clean": "Pulizia a fondo weekend",
+    "e.g. Morning hoover": "es. Aspirazione mattutina",
+    "No programmes yet. Start from a suggestion or make your own.": "Nessun programma. Inizia da un suggerimento o creane uno tuo.",
+    "Set up separately in Home Assistant": "Configurato separatamente in Home Assistant", "Made by the Roborock Buddy Card's schedule. Edit it there.": "Creato dalla programmazione di Roborock Buddy Card. Modificalo lì.",
+    "Mopping needs the dock switched on, so it can wash the pads afterwards.": "Per il lavaggio il dock deve essere acceso, così potrà lavare i panni dopo.",
+    "Give it a name.": "Inserisci un nome.", "Pick at least one day.": "Scegli almeno un giorno.", "Every step needs at least one room.": "Ogni fase richiede almeno una stanza.",
+    "Only a Home Assistant admin can change schedules.": "Solo un amministratore di Home Assistant può modificare la programmazione.",
+    "Couldn't save": "Impossibile salvare", "Couldn't delete it": "Impossibile eliminarlo", "Saving…": "Salvataggio…", "everywhere": "ovunque",
+    // name your robot
+    "Name your robot": "Dai un nome al tuo robot", "Pick or type a name.": "Scegli o scrivi un nome.", "Type your own": "Scrivi il tuo",
+    "Changes the name in Home Assistant. The Roborock app keeps its own name.": "Cambia il nome in Home Assistant. L'app Roborock mantiene il proprio nome.",
+    "Funny & puns": "Divertenti e giochi di parole", "Cute & pet-inspired": "Simpatici e da animali", "Formal butlers & classy": "Maggiordomi ed eleganti", "Sci-fi & pop culture": "Fantascienza e cultura pop",
+    "Find": "Trova", "Robot": "Robot", "Not now": "Non ora", "Wrong room?": "Stanza sbagliata?",
+  },
 };
 // robot and dock error codes from Home Assistant's Roborock integration (shown as "main brush jammed" etc.)
-for (const [l, d] of Object.entries({"es": {"Map, rooms & zones": "Mapa, habitaciones y zonas", "Pick rooms or draw zones to clean": "Elige habitaciones o dibuja zonas", "Map": "Mapa", "Close": "Cerrar", "Care": "Cuidado", "Tap rooms in the order you want them cleaned (1, 2, 3…), then Clean. Tap a room again to take it out.": "Toca las habitaciones en el orden en que quieres limpiarlas (1, 2, 3…) y pulsa Limpiar. Vuelve a tocar una para quitarla."}, "de": {"Map, rooms & zones": "Karte, Räume & Zonen", "Pick rooms or draw zones to clean": "Räume wählen oder Zonen zeichnen", "Map": "Karte", "Close": "Schließen", "Care": "Pflege", "Tap rooms in the order you want them cleaned (1, 2, 3…), then Clean. Tap a room again to take it out.": "Räume in der gewünschten Reihenfolge antippen (1, 2, 3…), dann reinigen. Nochmal tippen entfernt einen Raum."}, "fr": {"Map, rooms & zones": "Carte, pièces et zones", "Pick rooms or draw zones to clean": "Choisissez des pièces ou tracez des zones à nettoyer", "Map": "Carte", "Close": "Fermer", "Care": "Entretien", "Tap rooms in the order you want them cleaned (1, 2, 3…), then Clean. Tap a room again to take it out.": "Touchez les pièces dans l'ordre souhaité (1, 2, 3…), puis Nettoyer. Touchez de nouveau une pièce pour la retirer."}, "pl": {"Map, rooms & zones": "Mapa, pomieszczenia i strefy", "Pick rooms or draw zones to clean": "Wybierz pomieszczenia lub narysuj strefy do sprzątania", "Map": "Mapa", "Close": "Zamknij", "Care": "Konserwacja", "Tap rooms in the order you want them cleaned (1, 2, 3…), then Clean. Tap a room again to take it out.": "Kliknij pomieszczenia w kolejności sprzątania (1, 2, 3…), a potem Sprzątaj. Kliknij ponownie, aby usunąć pomieszczenie."}, "hu": { "Map, rooms & zones": "Térkép, szobák és zónák", "Pick rooms or draw zones to clean": "Válassz szobákat, vagy rajzolj zónákat a takarításhoz", "Map": "Térkép", "Close": "Bezárás", "Care": "Karbantartás", "Tap rooms in the order you want them cleaned (1, 2, 3…), then Clean. Tap a room again to take it out.": "Koppints a szobákra abban a sorrendben, ahogy takarítani szeretnéd őket (1, 2, 3…), majd Takarítás. Újra koppintva kiveheted a szobát." }})) for (const [k, v] of Object.entries(d)) I18N[l][k] ??= v;   // words for the pop-up
+for (const [l, d] of Object.entries({"es": {"Map, rooms & zones": "Mapa, habitaciones y zonas", "Pick rooms or draw zones to clean": "Elige habitaciones o dibuja zonas", "Map": "Mapa", "Close": "Cerrar", "Care": "Cuidado", "Tap rooms in the order you want them cleaned (1, 2, 3…), then Clean. Tap a room again to take it out.": "Toca las habitaciones en el orden en que quieres limpiarlas (1, 2, 3…) y pulsa Limpiar. Vuelve a tocar una para quitarla."}, "de": {"Map, rooms & zones": "Karte, Räume & Zonen", "Pick rooms or draw zones to clean": "Räume wählen oder Zonen zeichnen", "Map": "Karte", "Close": "Schließen", "Care": "Pflege", "Tap rooms in the order you want them cleaned (1, 2, 3…), then Clean. Tap a room again to take it out.": "Räume in der gewünschten Reihenfolge antippen (1, 2, 3…), dann reinigen. Nochmal tippen entfernt einen Raum."}, "fr": {"Map, rooms & zones": "Carte, pièces et zones", "Pick rooms or draw zones to clean": "Choisissez des pièces ou tracez des zones à nettoyer", "Map": "Carte", "Close": "Fermer", "Care": "Entretien", "Tap rooms in the order you want them cleaned (1, 2, 3…), then Clean. Tap a room again to take it out.": "Touchez les pièces dans l'ordre souhaité (1, 2, 3…), puis Nettoyer. Touchez de nouveau une pièce pour la retirer."}, "pl": {"Map, rooms & zones": "Mapa, pomieszczenia i strefy", "Pick rooms or draw zones to clean": "Wybierz pomieszczenia lub narysuj strefy do sprzątania", "Map": "Mapa", "Close": "Zamknij", "Care": "Konserwacja", "Tap rooms in the order you want them cleaned (1, 2, 3…), then Clean. Tap a room again to take it out.": "Kliknij pomieszczenia w kolejności sprzątania (1, 2, 3…), a potem Sprzątaj. Kliknij ponownie, aby usunąć pomieszczenie."}, "hu": { "Map, rooms & zones": "Térkép, szobák és zónák", "Pick rooms or draw zones to clean": "Válassz szobákat, vagy rajzolj zónákat a takarításhoz", "Map": "Térkép", "Close": "Bezárás", "Care": "Karbantartás", "Tap rooms in the order you want them cleaned (1, 2, 3…), then Clean. Tap a room again to take it out.": "Koppints a szobákra abban a sorrendben, ahogy takarítani szeretnéd őket (1, 2, 3…), majd Takarítás. Újra koppintva kiveheted a szobát." }, "it": { "Map, rooms & zones": "Mappa, stanze e zone", "Pick rooms or draw zones to clean": "Scegli stanze o disegna zone da pulire", "Map": "Mappa", "Close": "Chiudi", "Care": "Manutenzione", "Tap rooms in the order you want them cleaned (1, 2, 3…), then Clean. Tap a room again to take it out.": "Tocca le stanze nell'ordine in cui vuoi pulirle (1, 2, 3…), poi Pulisci. Tocca di nuovo una stanza per toglierla." }})) for (const [k, v] of Object.entries(d)) I18N[l][k] ??= v;   // words for the pop-up
 const I18N_ERR = {
   es: { "main brush jammed": "cepillo principal atascado", "side brush jammed": "cepillo lateral atascado", "side brush error": "error del cepillo lateral",
     "wheels jammed": "ruedas atascadas", "wheels suspended": "ruedas en el aire", "bumper stuck": "parachoques atascado", "robot trapped": "robot atrapado",
@@ -803,32 +863,42 @@ const I18N_ERR = {
     "internal error": "belső hiba", "optical flow sensor dirt": "optikai érzékelő szennyezett", "vertical bumper pressed": "felső ütköző benyomva", "dock": "nincs áramellátás",
     "water empty": "elfogyott a víz", "waste water tank full": "szennyvíztartály tele", "duct blockage": "csatorna eltömődött", "dirty tank latch open": "szennyvíztartály retesze nyitva",
     "cleaning tank full or blocked": "tisztítótartály tele vagy eltömődött", "maintenance brush jammed": "karbantartó kefe elakadt" },
+  it: { "main brush jammed": "spazzola principale bloccata", "side brush jammed": "spazzola laterale bloccata", "side brush error": "errore spazzola laterale",
+    "wheels jammed": "ruote bloccate", "wheels suspended": "ruote sollevate", "bumper stuck": "paraurti bloccato", "robot trapped": "robot incastrato",
+    "robot tilted": "robot inclinato", "lidar blocked": "lidar ostruito", "cliff sensor error": "errore sensore dislivello", "no dustbin": "contenitore polvere assente",
+    "low battery": "batteria scarica", "charging error": "errore di ricarica", "battery error": "errore batteria", "wall sensor dirty": "sensore parete sporco",
+    "fan error": "errore ventola", "filter blocked": "filtro ostruito", "return to dock fail": "rientro al dock fallito", "nogo zone detected": "zona vietata rilevata",
+    "invisible wall detected": "muro virtuale rilevato", "cannot cross carpet": "impossibile attraversare il tappeto", "robot on carpet": "robot sul tappeto",
+    "internal error": "errore interno", "optical flow sensor dirt": "sensore ottico sporco", "vertical bumper pressed": "paraurti superiore premuto", "dock": "dock non alimentato",
+    "water empty": "acqua esaurita", "waste water tank full": "serbatoio acqua sporca pieno", "duct blockage": "condotto ostruito", "dirty tank latch open": "blocco serbatoio sporco aperto",
+    "cleaning tank full or blocked": "vasca di lavaggio piena o ostruita", "maintenance brush jammed": "spazzola di manutenzione bloccata" },
 };
 const I18N_DAYS = { es: { mon: ["L", "lun"], tue: ["M", "mar"], wed: ["X", "mié"], thu: ["J", "jue"], fri: ["V", "vie"], sat: ["S", "sáb"], sun: ["D", "dom"] },
   de: { mon: ["M", "Mo"], tue: ["D", "Di"], wed: ["M", "Mi"], thu: ["D", "Do"], fri: ["F", "Fr"], sat: ["S", "Sa"], sun: ["S", "So"] },
   fr: { mon: ["L", "lun"], tue: ["M", "mar"], wed: ["M", "mer"], thu: ["J", "jeu"], fri: ["V", "ven"], sat: ["S", "sam"], sun: ["D", "dim"] },
   pl: { mon: ["P", "pon"], tue: ["W", "wt"], wed: ["Ś", "śr"], thu: ["C", "czw"], fri: ["P", "pt"], sat: ["S", "sob"], sun: ["N", "niedz"] },
-  hu: { mon: ["H", "hét"], tue: ["K", "kedd"], wed: ["Sze", "szer"], thu: ["Cs", "csüt"], fri: ["P", "pén"], sat: ["Szo", "szo"], sun: ["V", "vas"] } };
-// pieces of text that are put together from parts: [pattern, Spanish, German, French, Polish]; $1, $2 are the parts
+  hu: { mon: ["H", "hét"], tue: ["K", "kedd"], wed: ["Sze", "szer"], thu: ["Cs", "csüt"], fri: ["P", "pén"], sat: ["Szo", "szo"], sun: ["V", "vas"] },
+  it: { mon: ["L", "lun"], tue: ["M", "mar"], wed: ["M", "mer"], thu: ["G", "gio"], fri: ["V", "ven"], sat: ["S", "sab"], sun: ["D", "dom"] } };
+// pieces of text that are put together from parts: [pattern, Spanish, German, French, Polish, Hungarian, Italian]; $1, $2 are the parts
 const I18N_PAT = [
-  [/^Clean (\d+) rooms? in this order$/, "Limpiar $1 en este orden", "$1 in dieser Reihenfolge reinigen", "Nettoyer $1 dans cet ordre", "Posprzątaj $1 w tej kolejności", "Takarítás: $1 szoba, ebben a sorrendben"],
-  [/^That's not a room\. Tap (.+) on the map$/, "Eso no es una habitación. Toca $1 en el mapa", "Das ist kein Raum. Tippe auf $1 in der Karte", "Ce n'est pas une pièce. Touchez $1 sur la carte", "To nie jest pomieszczenie. Kliknij $1 na mapie", "Ez nem egy szoba. Koppints a(z) $1 elemre a térképen"],
-  [/^Tap (.+) on the map$/, "Toca $1 en el mapa", "Tippe auf $1 in der Karte", "Touchez $1 sur la carte", "Kliknij $1 na mapie", "Koppints a(z) $1 elemre a térképen"],
-  [/^(.+) map$/, "Mapa de $1", "Karte: $1", "Carte : $1", "Mapa: $1", "$1 térképe"],
-  [/^Couldn't save that room: (.+)$/, "No se pudo guardar la habitación: $1", "Raum konnte nicht gespeichert werden: $1", "Impossible d'enregistrer la pièce : $1", "Nie udało się zapisać pomieszczenia: $1", "Nem sikerült menteni a szobát: $1"],
-  [/^Clean 1 room$/, "Limpiar 1 habitación", "1 Raum reinigen", "Nettoyer 1 pièce", "Posprzątaj 1 pokój", "1 szoba takarítása"], [/^Clean (\d+) rooms$/, "Limpiar $1 habitaciones", "$1 Räume reinigen", "Nettoyer $1 pièces", "Posprzątaj pomieszczenia: $1", "$1 szoba takarítása"],
-  [/^Clean 1 zone$/, "Limpiar 1 zona", "1 Zone reinigen", "Nettoyer 1 zone", "Posprzątaj 1 strefę", "1 zóna takarítása"], [/^Clean (\d+) zones$/, "Limpiar $1 zonas", "$1 Zonen reinigen", "Nettoyer $1 zones", "Posprzątaj strefy: $1", "$1 zóna takarítása"],
-  [/^Step (\d+)$/, "Paso $1", "Schritt $1", "Étape $1", "Krok $1", "$1. lépés"], [/^Live · (.+)$/, "En directo · $1", "Live · $1", "En direct · $1", "Na żywo · $1", "Élő · $1"],
-  [/^Last run · today$/, "Última · hoy", "Zuletzt · heute", "Dernier · aujourd'hui", "Ostatnie · dziś", "Utolsó takarítás · ma"], [/^Last run · yday$/, "Última · ayer", "Zuletzt · gestern", "Dernier · hier", "Ostatnie · wczoraj", "Utolsó takarítás · tegnap"], [/^Last run · (.+)$/, "Última · $1", "Zuletzt · $1", "Dernier · $1", "Ostatnie · $1", "Utolsó takarítás · $1"],
-  [/^Drying, (.+) left$/, "Secando, quedan $1", "Trocknet, noch $1", "Séchage, il reste $1", "Suszenie, pozostało $1", "Szárítás, még $1 van hátra"],
-  [/^That's (\d+), the most it takes$/, "Son $1, el máximo que admite", "Das sind $1, mehr geht nicht", "Cela fait $1, le maximum accepté", "To już $1 – maksymalna liczba", "Ez már $1, ennél többet nem fogad el"],
-  [/^Saved to the robot (.+)$/, "Guardado en el robot el $1", "Auf dem Roboter gespeichert am $1", "Enregistré sur le robot le $1", "Zapisano w robocie $1", "Mentve a robotra: $1"],
-  [/^Saved: (\d+) no-go zones?, (\d+) walls?\. Check the Roborock app map\.$/, "Guardado. Zonas prohibidas: $1, paredes: $2. Revisa el mapa en la app de Roborock.", "Gespeichert. Sperrzonen: $1, Wände: $2. Karte in der Roborock-App prüfen.", "Enregistré. Zones interdites : $1, murs : $2. Vérifiez la carte dans l'application Roborock.", "Zapisano. Strefy zakazane: $1, ściany: $2. Sprawdź mapę w aplikacji Roborock.", "Mentve. Tiltott zónák: $1, falak: $2. Ellenőrizd a térképet a Roborock alkalmazásban."],
-  [/^Empty the bin: (\d+) runs since it was last emptied$/, "Vacía el depósito: $1 limpiezas desde que se vació", "Behälter leeren: $1 Reinigungen seit dem letzten Leeren", "Videz le bac : $1 nettoyages depuis le dernier vidage", "Opróżnij pojemnik: $1 sprzątań od ostatniego opróżnienia", "Ürítsd ki a portartályt: $1 takarítás telt el az utolsó ürítés óta"],
-  [/^(\d+) runs? since the bin was emptied$/, "Limpiezas desde que se vació el depósito: $1", "Reinigungen seit dem Leeren: $1", "Nettoyages depuis le vidage du bac : $1", "Liczba sprzątań od opróżnienia pojemnika: $1", "Takarítások száma a portartály utolsó ürítése óta: $1"],
-  [/^Couldn't send that: (.+)$/, "No se pudo enviar: $1", "Senden fehlgeschlagen: $1", "Envoi impossible : $1", "Nie udało się wysłać: $1", "Nem sikerült elküldeni: $1"],
-  [/^No map yet\. Let the robot finish a mapping run(.*)\.$/, "Aún no hay mapa. Deja que el robot termine un recorrido de mapeo$1.", "Noch keine Karte. Lass den Roboter eine Kartierungsfahrt beenden$1.", "Pas encore de carte. Laissez le robot terminer un parcours de cartographie$1.", "Brak mapy. Pozwól robotowi dokończyć tworzenie mapy$1.", "Még nincs térkép. Hagyd, hogy a robot befejezzen egy térképezést$1."],
-  [/^Mopping needs the dock switched on, so it can wash the pads afterwards\. Yours has power (.+)\.$/, "Para fregar, la base tiene que estar encendida para lavar las mopas después. La tuya tiene corriente $1.", "Zum Wischen muss die Station eingeschaltet sein, damit sie die Mopps danach waschen kann. Deine hat Strom $1.", "Pour laver le sol, la base doit être sous tension afin de pouvoir laver les serpillères ensuite. La vôtre est alimentée : $1.", "Do mopowania stacja musi być włączona, aby mogła potem umyć nakładki. Twoja ma zasilanie: $1.", "A felmosáshoz a dokkolónak bekapcsolva kell lennie, hogy utána kimoshassa a párnákat. A tiéd áramellátása: $1."],
+  [/^Clean (\d+) rooms? in this order$/, "Limpiar $1 en este orden", "$1 in dieser Reihenfolge reinigen", "Nettoyer $1 dans cet ordre", "Posprzątaj $1 w tej kolejności", "Takarítás: $1 szoba, ebben a sorrendben", "Pulisci $1 stanze in quest'ordine"],
+  [/^That's not a room\. Tap (.+) on the map$/, "Eso no es una habitación. Toca $1 en el mapa", "Das ist kein Raum. Tippe auf $1 in der Karte", "Ce n'est pas une pièce. Touchez $1 sur la carte", "To nie jest pomieszczenie. Kliknij $1 na mapie", "Ez nem egy szoba. Koppints a(z) $1 elemre a térképen", "Non è una stanza. Tocca $1 sulla mappa"],
+  [/^Tap (.+) on the map$/, "Toca $1 en el mapa", "Tippe auf $1 in der Karte", "Touchez $1 sur la carte", "Kliknij $1 na mapie", "Koppints a(z) $1 elemre a térképen", "Tocca $1 sulla mappa"],
+  [/^(.+) map$/, "Mapa de $1", "Karte: $1", "Carte : $1", "Mapa: $1", "$1 térképe", "Mappa di $1"],
+  [/^Couldn't save that room: (.+)$/, "No se pudo guardar la habitación: $1", "Raum konnte nicht gespeichert werden: $1", "Impossible d'enregistrer la pièce : $1", "Nie udało się zapisać pomieszczenia: $1", "Nem sikerült menteni a szobát: $1", "Impossibile salvare la stanza: $1"],
+  [/^Clean 1 room$/, "Limpiar 1 habitación", "1 Raum reinigen", "Nettoyer 1 pièce", "Posprzątaj 1 pokój", "1 szoba takarítása", "Pulisci 1 stanza"], [/^Clean (\d+) rooms$/, "Limpiar $1 habitaciones", "$1 Räume reinigen", "Nettoyer $1 pièces", "Posprzątaj pomieszczenia: $1", "$1 szoba takarítása", "Pulisci $1 stanze"],
+  [/^Clean 1 zone$/, "Limpiar 1 zona", "1 Zone reinigen", "Nettoyer 1 zone", "Posprzątaj 1 strefę", "1 zóna takarítása", "Pulisci 1 zona"], [/^Clean (\d+) zones$/, "Limpiar $1 zonas", "$1 Zonen reinigen", "Nettoyer $1 zones", "Posprzątaj strefy: $1", "$1 zóna takarítása", "Pulisci $1 zone"],
+  [/^Step (\d+)$/, "Paso $1", "Schritt $1", "Étape $1", "Krok $1", "$1. lépés", "Fase $1"], [/^Live · (.+)$/, "En directo · $1", "Live · $1", "En direct · $1", "Na żywo · $1", "Élő · $1", "In diretta · $1"],
+  [/^Last run · today$/, "Última · hoy", "Zuletzt · heute", "Dernier · aujourd'hui", "Ostatnie · dziś", "Utolsó takarítás · ma", "Ultima · oggi"], [/^Last run · yday$/, "Última · ayer", "Zuletzt · gestern", "Dernier · hier", "Ostatnie · wczoraj", "Utolsó takarítás · tegnap", "Ultima · ieri"], [/^Last run · (.+)$/, "Última · $1", "Zuletzt · $1", "Dernier · $1", "Ostatnie · $1", "Utolsó takarítás · $1", "Ultima · $1"],
+  [/^Drying, (.+) left$/, "Secando, quedan $1", "Trocknet, noch $1", "Séchage, il reste $1", "Suszenie, pozostało $1", "Szárítás, még $1 van hátra", "Asciugatura, $1 rimanenti"],
+  [/^That's (\d+), the most it takes$/, "Son $1, el máximo que admite", "Das sind $1, mehr geht nicht", "Cela fait $1, le maximum accepté", "To już $1 – maksymalna liczba", "Ez már $1, ennél többet nem fogad el", "Sono $1, il massimo consentito"],
+  [/^Saved to the robot (.+)$/, "Guardado en el robot el $1", "Auf dem Roboter gespeichert am $1", "Enregistré sur le robot le $1", "Zapisano w robocie $1", "Mentve a robotra: $1", "Salvato sul robot il $1"],
+  [/^Saved: (\d+) no-go zones?, (\d+) walls?\. Check the Roborock app map\.$/, "Guardado. Zonas prohibidas: $1, paredes: $2. Revisa el mapa en la app de Roborock.", "Gespeichert. Sperrzonen: $1, Wände: $2. Karte in der Roborock-App prüfen.", "Enregistré. Zones interdites : $1, murs : $2. Vérifiez la carte dans l'application Roborock.", "Zapisano. Strefy zakazane: $1, ściany: $2. Sprawdź mapę w aplikacji Roborock.", "Mentve. Tiltott zónák: $1, falak: $2. Ellenőrizd a térképet a Roborock alkalmazásban.", "Salvato. Zone vietate: $1, muri: $2. Controlla la mappa nell'app Roborock."],
+  [/^Empty the bin: (\d+) runs since it was last emptied$/, "Vacía el depósito: $1 limpiezas desde que se vació", "Behälter leeren: $1 Reinigungen seit dem letzten Leeren", "Videz le bac : $1 nettoyages depuis le dernier vidage", "Opróżnij pojemnik: $1 sprzątań od ostatniego opróżnienia", "Ürítsd ki a portartályt: $1 takarítás telt el az utolsó ürítés óta", "Svuota il contenitore: $1 pulizie dall'ultimo svuotamento"],
+  [/^(\d+) runs? since the bin was emptied$/, "Limpiezas desde que se vació el depósito: $1", "Reinigungen seit dem Leeren: $1", "Nettoyages depuis le vidage du bac : $1", "Liczba sprzątań od opróżnienia pojemnika: $1", "Takarítások száma a portartály utolsó ürítése óta: $1", "Pulizie dall'ultimo svuotamento: $1"],
+  [/^Couldn't send that: (.+)$/, "No se pudo enviar: $1", "Senden fehlgeschlagen: $1", "Envoi impossible : $1", "Nie udało się wysłać: $1", "Nem sikerült elküldeni: $1", "Impossibile inviare: $1"],
+  [/^No map yet\. Let the robot finish a mapping run(.*)\.$/, "Aún no hay mapa. Deja que el robot termine un recorrido de mapeo$1.", "Noch keine Karte. Lass den Roboter eine Kartierungsfahrt beenden$1.", "Pas encore de carte. Laissez le robot terminer un parcours de cartographie$1.", "Brak mapy. Pozwól robotowi dokończyć tworzenie mapy$1.", "Még nincs térkép. Hagyd, hogy a robot befejezzen egy térképezést$1.", "Nessuna mappa disponibile. Lascia che il robot completi una mappatura$1."],
+  [/^Mopping needs the dock switched on, so it can wash the pads afterwards\. Yours has power (.+)\.$/, "Para fregar, la base tiene que estar encendida para lavar las mopas después. La tuya tiene corriente $1.", "Zum Wischen muss die Station eingeschaltet sein, damit sie die Mopps danach waschen kann. Deine hat Strom $1.", "Pour laver le sol, la base doit être sous tension afin de pouvoir laver les serpillères ensuite. La vôtre est alimentée : $1.", "Do mopowania stacja musi być włączona, aby mogła potem umyć nakładki. Twoja ma zasilanie: $1.", "A felmosáshoz a dokkolónak bekapcsolva kell lennie, hogy utána kimoshassa a párnákat. A tiéd áramellátása: $1.", "Per il lavaggio il dock deve essere acceso, così potrà lavare i panni dopo. Il tuo è alimentato: $1."],
 ];
 
 function i18nLang(cfg, hass) {
@@ -840,13 +910,13 @@ function i18nText(t, l) {
   if (!l || !t) return t;
   const lead = t.match(/^\s*/)[0], tail = t.match(/\s*$/)[0], s = t.trim();
   if (!s) return t;
-  const D = I18N[l], E = I18N_ERR[l], col = { es: 1, de: 2, fr: 3, pl: 4, hu: 5 }[l];
+  const D = I18N[l], E = I18N_ERR[l], col = { es: 1, de: 2, fr: 3, pl: 4, hu: 5, it: 6 }[l];
   const one = x => {
     if (D[x] !== undefined) return D[x];
     const lo = x.toLowerCase();
     if (E[lo] !== undefined) return x[0] === x[0].toUpperCase() && x[0] !== x[0].toLowerCase() ? E[lo][0].toUpperCase() + E[lo].slice(1) : E[lo];
     const dot = x.match(/^(.+)\.$/); if (dot && E[dot[1].toLowerCase()] !== undefined) return one(dot[1]) + ".";
-    const dk = x.match(/^Dock: (.+)\.$/); if (dk) return { es: "Base: ", de: "Station: ", fr: "Base : ", pl: "Stacja: ", hu: "Dokkoló: " }[l] + one(dk[1]) + ".";
+    const dk = x.match(/^Dock: (.+)\.$/); if (dk) return { es: "Base: ", de: "Station: ", fr: "Base : ", pl: "Stacja: ", hu: "Dokkoló: ", it: "Dock: " }[l] + (one(dk[1]) ?? dk[1]) + ".";
     for (const p of I18N_PAT) { const m = x.match(p[0]); if (m) return p[col].replace(/\$(\d)/g, (_, i) => m[+i] ?? ""); }
     // day lists like "Mon, Wed, Fri"
     if (/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(, (Mon|Tue|Wed|Thu|Fri|Sat|Sun))*$/.test(x)) return x.split(", ").map(d => I18N_DAYS[l][d.toLowerCase()][1]).join(", ");
@@ -870,7 +940,7 @@ function i18nTree(root, l) {
     if (n.nodeType === 3) {
       const v = n.nodeValue;
       // "Time" on the cleaning-time tile is a duration; in the schedule it's the time of day
-      const w = v.trim() === "Time" && n.parentNode?.closest?.(".stat") ? ({ es: "Tiempo", de: "Dauer", fr: "Durée", pl: "Czas", hu: "Időtartam" }[l] ?? v) : i18nText(v, l);
+      const w = v.trim() === "Time" && n.parentNode?.closest?.(".stat") ? ({ es: "Tiempo", de: "Dauer", fr: "Durée", pl: "Czas", hu: "Időtartam", it: "Durata" }[l] ?? v) : i18nText(v, l);
       if (w !== v) n.nodeValue = w; return;
     }
     if (n.nodeType !== 1 && n.nodeType !== 11) return;
@@ -2012,7 +2082,7 @@ const SchedMixin = {
     m.querySelector("#ssave").onclick = () => { keep(); this._schedSave(p); };
     if (p.id) {
       m.querySelector("#sdel").onclick = async () => {
-        if (!confirm(this._lang === "es" ? `¿Eliminar "${p.name}"?` : this._lang === "de" ? `"${p.name}" löschen?` : this._lang === "fr" ? `Supprimer « ${p.name} » ?` : this._lang === "pl" ? `Usunąć „${p.name}”?` : this._lang === "hu" ? `Törlöd a(z) „${p.name}” programot?` : `Delete "${p.name}"?`)) return;
+        if (!confirm(this._lang === "es" ? `¿Eliminar "${p.name}"?` : this._lang === "de" ? `"${p.name}" löschen?` : this._lang === "fr" ? `Supprimer « ${p.name} » ?` : this._lang === "pl" ? `Usunąć „${p.name}”?` : this._lang === "hu" ? `Törlöd a(z) „${p.name}” programot?` : this._lang === "it" ? `Eliminare "${p.name}"?` : `Delete "${p.name}"?`)) return;
         try { await this._hass.callApi("DELETE", `config/automation/config/${p.id}`); await new Promise(r => setTimeout(r, 600)); await this._schedLoad(); this._schedClose(); }
         catch (x) { m.querySelector("#serr").textContent = `Couldn't delete it: ${x.message || x.body?.message || x}`; }
       };
