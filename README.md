@@ -128,7 +128,8 @@ Every option is optional.
 | `entity` | The vacuum to show. Leave it out if you have only one Roborock. | `vacuum.dusty` |
 | `find` | Instead of `entity`: pick the robot by a word in its entity ID, name or model. | `"q7\|upstairs"` |
 | `name` | The card's title. | `Downstairs` |
-| `style` | The look: `clean` (the default) or `cartoon`. A look picked in the card's Settings tab wins, until you change this. | `cartoon` |
+| `style` | The look: `clean` (the default), `native` (flat Home Assistant style without nested cards) or `cartoon`. A look picked in the card's Settings tab wins, until you change this. | `native` |
+| `show_look` | `false` hides the Look switcher from the card UI (and always uses `style`). | `false` |
 | `robot_name` | The name on the name tag, if you don't want to rename the robot in Home Assistant. | `Dusty` |
 | `map` | Pin the card to one of the robot's maps (rooms and picture), and load that map before cleaning. For robots with a map per floor. | `Map 1` |
 | `map_height` | The smallest height of the map, in pixels (default 300). | `260` |
